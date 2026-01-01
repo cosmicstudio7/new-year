@@ -1,0 +1,535 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026_Deployment_Final</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #080a0c;
+            --panel-bg: #111418;
+            --accent-green: #4ade80;
+            --accent-blue: #60a5fa;
+            --syntax-purple: #c084fc;
+            --text-dim: #94a3b8;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Container & Glassmorphism */
+        .ide-container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--panel-bg);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* Title Bar */
+        .ide-header {
+            background: #1a1f26;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .window-controls { display: flex; gap: 8px; }
+        .control { width: 12px; height: 12px; border-radius: 50%; }
+        .close { background: #ff5f56; }
+        .min { background: #ffbd2e; }
+        .max { background: #27c93f; }
+
+        .file-tab {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent-blue);
+            background: var(--panel-bg);
+            padding: 8px 16px;
+            border-radius: 6px 6px 0 0;
+            margin-bottom: -13px;
+        }
+
+        /* Editor Area */
+        .editor-body {
+            padding: 30px;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .line-num { color: #334155; margin-right: 20px; user-select: none; }
+        .keyword { color: var(--syntax-purple); }
+        .string { color: var(--accent-green); }
+        .comment { color: var(--text-dim); font-style: italic; }
+
+        /* Progress Engine */
+        .progress-section { margin-top: 40px; }
+        .bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; color: var(--text-dim); }
+        
+        .progress-track {
+            height: 6px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Terminal Output */
+        .terminal {
+            margin-top: 30px;
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            border: 1px solid #1e293b;
+        }
+
+        .cursor { display: inline-block; width: 8px; height: 15px; background: var(--accent-green); animation: blink 1s infinite; margin-left: 5px; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Action Button */
+        .btn-deploy {
+            margin-top: 20px;
+            background: transparent;
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-deploy:hover {
+            background: rgba(74, 222, 128, 0.1);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="ide-container">
+    <div class="ide-header">
+        <div class="window-controls">
+            <div class="control close"></div>
+            <div class="control min"></div>
+            <div class="control max"></div>
+        </div>
+        <div class="file-tab">deploy_2026.js</div>
+        <div style="width: 50px;"></div>
+    </div>
+
+    <div class="editor-body">
+        <div><span class="line-num">01</span><span class="comment">// Initialization of a New Chapter</span></div>
+        <div><span class="line-num">02</span><span class="keyword">const</span> <span style="color: #f8fafc;">config</span> = { year: <span class="string">2026</span>, mode: <span class="string">'MAX_PRODUCTIVITY'</span> };</div>
+        <div><span class="line-num">03</span><span class="keyword">export default</span> <span style="color: #f8fafc;">async</span> () => {</div>
+        <div><span class="line-num">04</span>&nbsp;&nbsp;<span class="keyword">await</span> life.optimize();</div>
+        <div><span class="line-num">05</span>&nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"Success Initialized."</span>;</div>
+        <div><span class="line-num">06</span>};</div>
+
+        <div class="progress-section">
+            <div class="bar-label">
+                <span>YEAR_PROGRESS</span>
+                <span id="pct-val">0.00%</span>
+            </div>
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="terminal">
+            <span style="color: var(--accent-blue);">$ </span><span id="terminal-text">Ready for deployment...</span><span class="cursor"></span>
+        </div>
+
+        <button class="btn-deploy" onclick="App.deploy()">npm run 2026</button>
+    </div>
+</div>
+
+<script>
+const App = (() => {
+    let typingInterval = null;
+    let resolutionQueue = []; // This will hold our shuffled deck
+
+    const resolutions = [
+        "Refactoring bad habits into scalable success...",
+        "Deploying happiness to production...",
+        "Optimizing health.exe for high performance...",
+        "Squashing the bugs of 2025...",
+        "Scaling new heights in cloud-nine...",
+        "SELECT happiness FROM life WHERE year = 2026;",
+        "Implementing ACID properties for work-life balance...",
+        "Normalizing daily habits to BCNF for maximum efficiency...",
+        "Committing 365 days of improvement to main...",
+        "Clearing the technical debt of 2025...",
+        "Merging ambition into reality with zero conflicts...",
+        "Upgrading personal kernel for 2026 compatibility...",
+        "Reducing latency in achieving career milestones...",
+        "Increasing frame rates for every joyful moment...",
+        "Clearing the cache of old regrets..."
+    ];
+
+    // Standard Fisher-Yates Shuffle Algorithm
+    const shuffle = (array) => {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [
+                array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    };
+
+    const updateYearProgress = () => {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 1);
+        const end = new Date(now.getFullYear() + 1, 0, 1);
+        const progress = ((now - start) / (end - start)) * 100;
+        
+        document.getElementById('progress-bar').style.width = `${progress}%`;
+        document.getElementById('pct-val').innerText = `${progress.toFixed(6)}%`;
+        
+        requestAnimationFrame(updateYearProgress);
+    };
+
+    const typeEffect = (text) => {
+        if (typingInterval) clearInterval(typingInterval);
+        let i = 0;
+        const target = document.getElementById('terminal-text');
+        target.innerHTML = ''; 
+
+        typingInterval = setInterval(() => {
+            target.innerHTML += text.charAt(i);
+            i++;
+            if (i >= text.length) {
+                clearInterval(typingInterval);
+                typingInterval = null;
+            }
+        }, 40);
+    };
+
+    return {
+        init: () => {
+            updateYearProgress();
+            // Initialize and shuffle the first deck
+            resolutionQueue = shuffle([...resolutions]);
+        },
+        deploy: () => {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#4ade80', '#60a5fa', '#c084fc']
+            });
+
+            // If queue is empty, reshuffle a new deck
+            if (resolutionQueue.length === 0) {
+                console.log("Deck empty. Reshuffling...");
+                resolutionQueue = shuffle([...resolutions]);
+            }
+
+            // Pull the top resolution from the shuffled deck
+            const msg = resolutionQueue.pop();
+            typeEffect(msg);
+        }
+    };
+})();
+
+document.addEventListener('DOMContentLoaded', App.init);
+
+</script>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026_Deployment_Final</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #080a0c;
+            --panel-bg: #111418;
+            --accent-green: #4ade80;
+            --accent-blue: #60a5fa;
+            --syntax-purple: #c084fc;
+            --text-dim: #94a3b8;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Container & Glassmorphism */
+        .ide-container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--panel-bg);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* Title Bar */
+        .ide-header {
+            background: #1a1f26;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .window-controls { display: flex; gap: 8px; }
+        .control { width: 12px; height: 12px; border-radius: 50%; }
+        .close { background: #ff5f56; }
+        .min { background: #ffbd2e; }
+        .max { background: #27c93f; }
+
+        .file-tab {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent-blue);
+            background: var(--panel-bg);
+            padding: 8px 16px;
+            border-radius: 6px 6px 0 0;
+            margin-bottom: -13px;
+        }
+
+        /* Editor Area */
+        .editor-body {
+            padding: 30px;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .line-num { color: #334155; margin-right: 20px; user-select: none; }
+        .keyword { color: var(--syntax-purple); }
+        .string { color: var(--accent-green); }
+        .comment { color: var(--text-dim); font-style: italic; }
+
+        /* Progress Engine */
+        .progress-section { margin-top: 40px; }
+        .bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; color: var(--text-dim); }
+        
+        .progress-track {
+            height: 6px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Terminal Output */
+        .terminal {
+            margin-top: 30px;
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            border: 1px solid #1e293b;
+        }
+
+        .cursor { display: inline-block; width: 8px; height: 15px; background: var(--accent-green); animation: blink 1s infinite; margin-left: 5px; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Action Button */
+        .btn-deploy {
+            margin-top: 20px;
+            background: transparent;
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-deploy:hover {
+            background: rgba(74, 222, 128, 0.1);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="ide-container">
+    <div class="ide-header">
+        <div class="window-controls">
+            <div class="control close"></div>
+            <div class="control min"></div>
+            <div class="control max"></div>
+        </div>
+        <div class="file-tab">deploy_2026.js</div>
+        <div style="width: 50px;"></div>
+    </div>
+
+    <div class="editor-body">
+        <div><span class="line-num">01</span><span class="comment">// Initialization of a New Chapter</span></div>
+        <div><span class="line-num">02</span><span class="keyword">const</span> <span style="color: #f8fafc;">config</span> = { year: <span class="string">2026</span>, mode: <span class="string">'MAX_PRODUCTIVITY'</span> };</div>
+        <div><span class="line-num">03</span><span class="keyword">export default</span> <span style="color: #f8fafc;">async</span> () => {</div>
+        <div><span class="line-num">04</span>&nbsp;&nbsp;<span class="keyword">await</span> life.optimize();</div>
+        <div><span class="line-num">05</span>&nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"Success Initialized."</span>;</div>
+        <div><span class="line-num">06</span>};</div>
+
+        <div class="progress-section">
+            <div class="bar-label">
+                <span>YEAR_PROGRESS</span>
+                <span id="pct-val">0.00%</span>
+            </div>
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="terminal">
+            <span style="color: var(--accent-blue);">$ </span><span id="terminal-text">Ready for deployment...</span><span class="cursor"></span>
+        </div>
+
+        <button class="btn-deploy" onclick="App.deploy()">npm run 2026</button>
+    </div>
+</div>
+
+<script>
+const App = (() => {
+    let typingInterval = null;
+    let resolutionQueue = []; // This will hold our shuffled deck
+
+    const resolutions = [
+        "Refactoring bad habits into scalable success...",
+        "Deploying happiness to production...",
+        "Optimizing health.exe for high performance...",
+        "Squashing the bugs of 2025...",
+        "Scaling new heights in cloud-nine...",
+        "SELECT happiness FROM life WHERE year = 2026;",
+        "Implementing ACID properties for work-life balance...",
+        "Normalizing daily habits to BCNF for maximum efficiency...",
+        "Committing 365 days of improvement to main...",
+        "Clearing the technical debt of 2025...",
+        "Merging ambition into reality with zero conflicts...",
+        "Upgrading personal kernel for 2026 compatibility...",
+        "Reducing latency in achieving career milestones...",
+        "Increasing frame rates for every joyful moment...",
+        "Clearing the cache of old regrets..."
+    ];
+
+    // Standard Fisher-Yates Shuffle Algorithm
+    const shuffle = (array) => {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [
+                array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    };
+
+    const updateYearProgress = () => {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 1);
+        const end = new Date(now.getFullYear() + 1, 0, 1);
+        const progress = ((now - start) / (end - start)) * 100;
+        
+        document.getElementById('progress-bar').style.width = `${progress}%`;
+        document.getElementById('pct-val').innerText = `${progress.toFixed(6)}%`;
+        
+        requestAnimationFrame(updateYearProgress);
+    };
+
+    const typeEffect = (text) => {
+        if (typingInterval) clearInterval(typingInterval);
+        let i = 0;
+        const target = document.getElementById('terminal-text');
+        target.innerHTML = ''; 
+
+        typingInterval = setInterval(() => {
+            target.innerHTML += text.charAt(i);
+            i++;
+            if (i >= text.length) {
+                clearInterval(typingInterval);
+                typingInterval = null;
+            }
+        }, 40);
+    };
+
+    return {
+        init: () => {
+            updateYearProgress();
+            // Initialize and shuffle the first deck
+            resolutionQueue = shuffle([...resolutions]);
+        },
+        deploy: () => {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#4ade80', '#60a5fa', '#c084fc']
+            });
+
+            // If queue is empty, reshuffle a new deck
+            if (resolutionQueue.length === 0) {
+                console.log("Deck empty. Reshuffling...");
+                resolutionQueue = shuffle([...resolutions]);
+            }
+
+            // Pull the top resolution from the shuffled deck
+            const msg = resolutionQueue.pop();
+            typeEffect(msg);
+        }
+    };
+})();
+
+document.addEventListener('DOMContentLoaded', App.init);
+
+</script>
+
+</body>
+</html>
